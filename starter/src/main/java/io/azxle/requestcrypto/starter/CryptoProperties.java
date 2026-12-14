@@ -22,9 +22,6 @@ public class CryptoProperties {
     /** 免加解密的路径（Ant 风格）。默认占位示例，宿主按需用属性覆盖。 */
     private List<String> whitelist = new ArrayList<>(List.of("/api/users", "/api/users/list"));
 
-    private String sessionHeader = "X-Crypto-Session";
-    private String proofHeader = "X-Crypto-Proof";
-
     /** 服务端 RSA 公钥（SPKI PEM）与私钥（PKCS#8 PEM），留空则自动配置临时生成 RSA 密钥对。 */
     private String publicKeyPem = "";
     private String privateKeyPem = "";
@@ -70,22 +67,6 @@ public class CryptoProperties {
 
     public void setWhitelist(List<String> whitelist) {
         this.whitelist = whitelist;
-    }
-
-    public String getSessionHeader() {
-        return sessionHeader;
-    }
-
-    public void setSessionHeader(String sessionHeader) {
-        this.sessionHeader = sessionHeader;
-    }
-
-    public String getProofHeader() {
-        return proofHeader;
-    }
-
-    public void setProofHeader(String proofHeader) {
-        this.proofHeader = proofHeader;
     }
 
     public String getPublicKeyPem() {
