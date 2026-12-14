@@ -1,0 +1,31 @@
+{
+  "masterKey": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+  "clientRandom": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+  "serverRandom": "QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8",
+  "c2sKey": "zuNkRqhCQkZmtkDpv6bFuxMFArl6LhQo56ueRBN41ng",
+  "s2cKey": "D5p8GncRDDrn4tE5eiQO6s6hA12MlUeq-am2hFOy2uE",
+  "request": {
+    "transport": "body",
+    "method": "POST",
+    "path": "/api/users",
+    "sessionId": "session-1",
+    "ts": 1795497600,
+    "nonce": "YGFiY2RlZmdoaWpr",
+    "iv": "bG1ub3BxcnN0dXZ3",
+    "plaintext": "eyJxdWVyeSI6e30sImJvZHkiOnsibmFtZSI6ImFsaWNlIn19",
+    "ciphertext": "zDckO0bWUamHGhOExRxcHsqD5fCjdTs-PIDYMZhZH3KU_Gjk",
+    "tag": "dCC7sj9ggCjUTIWYA6llTA"
+  },
+  "getRequest": {
+    "transport": "query",
+    "method": "GET",
+    "path": "/api/users/list",
+    "sessionId": "session-1",
+    "ts": 1795497600,
+    "nonce": "bW5vcHFyc3R1dnd4",
+    "iv": "eHl6QUJDREVGR0hJ",
+    "plaintext": "eyJxdWVyeSI6eyJwYWdlTnVtIjoxLCJwYWdlU2l6ZSI6MTB9LCJib2R5IjpudWxsfQ",
+    "ciphertext": "H5MG64CdG1f5CjdE5Ok2COOm-Aj3RNzrDWXwUe5vbhbxIGujaisvMVEpIUvphqA65A",
+    "tag": "Gh_Xgt35d0rx4mL2RJJHeg"
+  }
+}

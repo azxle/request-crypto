@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.azxle</groupId>
+    <artifactId>request-crypto-spring-boot-starter</artifactId>
+    <version>0.1.0</version>
+    <packaging>jar</packaging>
+
+    <name>request-crypto-spring-boot-starter</name>
+    <description>request-crypto 内核的 Spring Boot 接线层：RSA bootstrap 端点、会话端点、请求解密过滤器与响应加密 Advice。配置前缀 ec.crypto。</description>
+
+    <url>https://gitee.com/azxle/request-crypto</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+
+    <scm>
+        <connection>scm:git:https://gitee.com/azxle/request-crypto.git</connection>
+        <developerConnection>scm:git:https://gitee.com/azxle/request-crypto.git</developerConnection>
+        <url>https://gitee.com/azxle/request-crypto</url>
+    </scm>
+
+    <issueManagement>
+        <system>Gitee Issues</system>
+        <url>https://gitee.com/azxle/request-crypto/issues</url>
+    </issueManagement>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <request-crypto.version>0.1.0</request-crypto.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
+        <spring-framework.version>6.2.19</spring-framework.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.azxle</groupId>
+            <artifactId>request-crypto-core</artifactId>
+            <version>${request-crypto.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+            <version>${spring-boot.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.22.4</version>
+        </dependency>
+        <!-- servlet API 编译期需要（HttpServletRequest/Filter），运行期由宿主 web 容器提供。 -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>6.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Redis 接线为可选实现，未在此声明 spring-data-redis 依赖：RedisCryptoSessionStore
+             骨架不引用其类型以保持可编译，启用时由宿主自行引入 starter-data-redis。 -->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <version>${spring-boot.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

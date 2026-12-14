@@ -1,0 +1,17 @@
+# Java
+target/
+*.class
+
+# Scratch verification (local only, not committed)
+**/.build-verify/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

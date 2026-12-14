@@ -1,0 +1,17 @@
+# Normalize line endings: store LF in the repo regardless of each contributor's
+# local core.autocrlf. This keeps the tree consistent across platforms and, in
+# particular, keeps shell scripts from being checked out with CRLF endings
+# (which would break them under bash).
+* text=auto eol=lf
+
+# Shell scripts must always be LF so they run on Unix/CI.
+*.sh   text eol=lf
+
+# Windows batch files use CRLF.
+*.bat  text eol=crlf
+
+# Treat these as binary (no EOL rewriting, no text diffing).
+*.png  binary
+*.jpg  binary
+*.jar  binary
+*.class binary

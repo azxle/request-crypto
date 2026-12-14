@@ -1,0 +1,36 @@
+{
+  "name": "@azxle/request-crypto",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitee.com/azxle/request-crypto.git",
+    "directory": "js"
+  },
+  "bugs": {
+    "url": "https://gitee.com/azxle/request-crypto/issues"
+  },
+  "homepage": "https://gitee.com/azxle/request-crypto",
+  "description": "HTTP 请求/响应报文加密内核（前端）：RSA-OAEP-256 协商 AES-256 密钥，HKDF-SHA256 派生方向密钥，AES-256-GCM 认证加密。纯 ESM，无构建步骤。与同名 JSON 信封加密库无关。",
+  "type": "module",
+  "exports": {
+    "./core/envelope": "./src/utils/crypto/core/envelope.js",
+    "./core/hkdf": "./src/utils/crypto/core/hkdf.js",
+    "./core/csprng": "./src/utils/crypto/core/csprng.js",
+    "./core/adapter": "./src/utils/crypto/core/adapter.js",
+    "./core/session": "./src/utils/crypto/core/session.js",
+    "./core/handshake": "./src/utils/crypto/core/handshake.js",
+    "./core/interceptor": "./src/utils/crypto/core/interceptor.js",
+    "./providers/webCrypto": "./src/utils/crypto/providers/webCrypto.js",
+    "./providers/forge": "./src/utils/crypto/providers/forge.js"
+  },
+  "scripts": {
+    "test": "node --test tests/crypto/*.test.mjs"
+  },
+  "dependencies": {
+    "node-forge": "1.4.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
