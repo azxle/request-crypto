@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Instant;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -52,7 +53,9 @@ public class CryptoController {
         body.put("keyId", info.keyId());
         body.put("publicKeyPem", info.publicKeyPem());
         body.put("fingerprint", info.fingerprint());
-        body.put("expiresAt", info.expiresAt());
+        // core 的 BootstrapInfo.expiresAt 基于内置默认 TTL，这里改用宿主配置的 ttlSeconds，
+        // 与 session 端点建会话时的过期口径保持一致。
+        body.put("expiresAt", Instant.now().getEpochSecond() + properties.getTtlSeconds());
         return ErrorResponder.ok(body).toMap();
     }
 

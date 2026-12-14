@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.SecureRandom;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -164,6 +165,30 @@ class CryptoControllerSessionTest {
         assertNotEquals(d1.get("sessionId"), d2.get("sessionId"));
         assertNotEquals(d1.get("serverRandom"), d2.get("serverRandom"));
         assertNotEquals(d1.get("serverProof"), d2.get("serverProof"));
+    }
+
+    @Test
+    void bootstrap的过期时间跟随配置的TTL而非内核默认() throws Exception {
+        KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
+        generator.initialize(3072);
+        KeyPair keyPair = generator.generateKeyPair();
+        CryptoService cryptoService = new CryptoService(keyPair, random);
+        CryptoProperties properties = new CryptoProperties();
+        properties.setTtlSeconds(60L);
+        CryptoController controller = new CryptoController(cryptoService, new InMemoryCryptoSessionStore(),
+                properties, objectMapper);
+
+        long before = Instant.now().getEpochSecond();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> result = controller.bootstrap();
+        assertEquals(0, result.get("code"), "bootstrap 应成功: " + result.get("msg"));
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> data = (Map<String, Object>) result.get("data");
+        long expiresAt = ((Number) data.get("expiresAt")).longValue();
+        // 配置为 60 秒：应落在 now+60 附近，而非内核默认的 900，证明端点用 properties 覆盖了 BootstrapInfo 的过期口径
+        assertTrue(expiresAt >= before + 60 - 1 && expiresAt <= before + 60 + 5,
+                "bootstrap.expiresAt 应等于 now + ec.crypto.ttl-seconds，实测偏差: " + (expiresAt - before));
     }
 
     @SuppressWarnings("unchecked")

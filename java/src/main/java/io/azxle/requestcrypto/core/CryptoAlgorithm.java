@@ -15,7 +15,6 @@ public final class CryptoAlgorithm {
     public static final int GCM_TAG_BITS = 16 * 8;
     public static final String C2S_INFO = "EC1:C2S";
     public static final String S2C_INFO = "EC1:S2C";
-    public static final int MAX_JSON_BODY_BYTES = 2 * 1024 * 1024;
 
     private CryptoAlgorithm() {
     }
